@@ -1,0 +1,58 @@
+{% extends "blog/base.html" %}
+{% block title %}{{ action }} Post — Payvance Blog{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:760px;">
+  <h2 class="mb-4">{{ action }} Post</h2>
+
+  {# ── Demonstrates: Jinja2 form with conditional default values ── #}
+  <form method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+      <input type="text" name="title" class="form-control"
+             value="{{ post.title if post else '' }}" required/>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
+      <textarea name="content" class="form-control" rows="12" required>{{ post.content if post else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Excerpt</label>
+      <textarea name="excerpt" class="form-control" rows="2">{{ post.excerpt if post else '' }}</textarea>
+      <div class="form-text">Leave blank to auto-generate from content.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Tags</label>
+      <input type="text" name="tags" class="form-control"
+             value="{{ post.tags | join(', ') if post and post.tags else '' }}"
+             placeholder="finance, banking, tips"/>
+      <div class="form-text">Comma-separated list of tags.</div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-semibold">Cover Image</label>
+      <input type="file" name="cover" class="form-control" accept="image/*"/>
+      {% if post and post.cover_image %}
+        <div class="mt-2">
+          <img src="{{ post.cover_image }}" style="height:80px;border-radius:6px;" alt="current cover"/>
+          <span class="text-muted small ms-2">Current cover</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="mb-4 form-check">
+      <input type="checkbox" name="publish" id="publish" class="form-check-input"
+             {% if post and post.is_published %}checked{% endif %}/>
+      <label class="form-check-label" for="publish">Publish immediately</label>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary">💾 Save Post</button>
+      <a href="{{ url_for('blog_web.index') }}" class="btn btn-outline-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

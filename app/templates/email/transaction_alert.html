@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Transaction Alert</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family:'Segoe UI',Arial,sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.08); }
+    .header { padding:32px; text-align:center; }
+    .header.debit  { background:linear-gradient(135deg,#e53e3e,#c53030); }
+    .header.credit { background:linear-gradient(135deg,#38a169,#276749); }
+    .header h1 { color:#fff; margin:0; font-size:24px; }
+    .header .amount { color:#fff; font-size:36px; font-weight:700; margin:12px 0 0; }
+    .body { padding:32px; }
+    .row { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #f0f0f0; }
+    .row:last-child { border-bottom:none; }
+    .label { color:#999; font-size:13px; }
+    .value { color:#1a1a2e; font-size:14px; font-weight:600; }
+    .status { display:inline-block; padding:4px 12px; border-radius:20px; font-size:12px; font-weight:600; }
+    .status.success { background:#d4edda; color:#155724; }
+    .status.pending { background:#fff3cd; color:#856404; }
+    .status.failed  { background:#f8d7da; color:#721c24; }
+    .footer { background:#f9fafb; padding:24px 32px; text-align:center; }
+    .footer p { color:#999; font-size:12px; margin:0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header {{ txn.direction }}">
+      <h1>{{ "Debit" if txn.direction == "debit" else "Credit" }} Alert</h1>
+      <div class="amount">{{ txn.currency }} {{ "{:,.2f}".format(txn.amount) }}</div>
+    </div>
+    <div class="body">
+      <p>Hello {{ user.first_name }}, here are your transaction details:</p>
+      <div class="row">
+        <span class="label">Reference</span>
+        <span class="value">{{ txn.reference }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Type</span>
+        <span class="value">{{ txn.type.replace("_"," ").title() }}</span>
+      </div>
+      {% if txn.description %}
+      <div class="row">
+        <span class="label">Description</span>
+        <span class="value">{{ txn.description }}</span>
+      </div>
+      {% endif %}
+      <div class="row">
+        <span class="label">Fee</span>
+        <span class="value">{{ txn.currency }} {{ "{:,.2f}".format(txn.fee) }}</span>
+      </div>
+      <div class="row">
+        <span class="label">VAT</span>
+        <span class="value">{{ txn.currency }} {{ "{:,.2f}".format(txn.vat) }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Balance After</span>
+        <span class="value">{{ txn.currency }} {{ "{:,.2f}".format(txn.balance_after) }}</span>
+      </div>
+      <div class="row">
+        <span class="label">Status</span>
+        <span class="value">
+          <span class="status {{ txn.status }}">{{ txn.status.title() }}</span>
+        </span>
+      </div>
+      <div class="row">
+        <span class="label">Date</span>
+        <span class="value">{{ txn.created_at.strftime("%d %b %Y, %I:%M %p") }}</span>
+      </div>
+    </div>
+    <div class="footer">
+      <p>If you did not authorise this transaction, contact support immediately.<br/>
+      &copy; {{ now.year if now else "2024" }} Payvance. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

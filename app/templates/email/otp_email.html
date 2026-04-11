@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Your OTP Code</title>
+  <style>
+    body { margin:0; padding:0; background:#f4f6f8; font-family:'Segoe UI',Arial,sans-serif; }
+    .wrapper { max-width:600px; margin:40px auto; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.08); }
+    .header { background:linear-gradient(135deg,#6366f1,#4338ca); padding:36px 32px; text-align:center; }
+    .header h1 { color:#fff; margin:0; font-size:24px; }
+    .body { padding:40px 32px; text-align:center; }
+    .otp-box { font-size:48px; font-weight:700; letter-spacing:12px; color:#1a1a2e; background:#f0f4ff; border-radius:12px; padding:24px 32px; display:inline-block; margin:20px 0; }
+    .body p { color:#555; line-height:1.7; }
+    .note { font-size:13px; color:#999; margin-top:8px; }
+    .footer { background:#f9fafb; padding:24px 32px; text-align:center; }
+    .footer p { color:#999; font-size:12px; margin:0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header"><h1>🔑 Your OTP Code</h1></div>
+    <div class="body">
+      <p>Hi {{ user.first_name }}, use the code below to complete your login.</p>
+      <div class="otp-box">{{ otp }}</div>
+      <p class="note">This code expires in <strong>10 minutes</strong>. Never share it with anyone.</p>
+    </div>
+    <div class="footer"><p>&copy; 2024 Payvance. All rights reserved.</p></div>
+  </div>
+</body>
+</html>

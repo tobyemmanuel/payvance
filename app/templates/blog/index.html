@@ -1,0 +1,82 @@
+{% extends "blog/base.html" %}
+{% block title %}Payvance Blog — Latest Posts{% endblock %}
+
+{% block content %}
+<div class="hero text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Payvance Blog</h1>
+    <p class="lead">Insights on finance, tech, and smart banking.</p>
+  </div>
+</div>
+
+<div class="container">
+  {# ── Demonstrates: Jinja2 if/else, loop, filters ── #}
+  {% if posts.items %}
+    <div class="row g-4">
+      {% for post in posts.items %}
+      <div class="col-md-4">
+        <div class="card h-100">
+          {% if post.cover_image %}
+            <img src="{{ post.cover_image }}" class="card-img-top" style="height:180px;object-fit:cover;" alt="{{ post.title }}"/>
+          {% else %}
+            <div style="height:180px;background:linear-gradient(135deg,#1a73e8,#0d47a1);border-radius:12px 12px 0 0;"></div>
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ post.title }}</h5>
+            <p class="post-meta">
+              By <strong>{{ post.author }}</strong> ·
+              {{ post.published_at.strftime('%d %b %Y') if post.published_at else 'Draft' }}
+              · {{ post.views }} views
+            </p>
+            <p class="card-text text-muted small">{{ post.excerpt | truncate(120) }}</p>
+
+            {# ── Tag loop ── #}
+            {% if post.tags %}
+              <div class="mb-2">
+                {% for tag in post.tags %}
+                  <span class="badge-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <a href="{{ url_for('blog_web.post_detail', slug=post.slug) }}" class="btn btn-primary btn-sm mt-2">Read More →</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {# ── Pagination ── #}
+    {% if posts.pages > 1 %}
+    <nav class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if posts.has_prev %}
+          <li class="page-item"><a class="page-link" href="?page={{ posts.prev_num }}">← Prev</a></li>
+        {% endif %}
+        {% for p in posts.iter_pages() %}
+          {% if p %}
+            <li class="page-item {% if p == posts.page %}active{% endif %}">
+              <a class="page-link" href="?page={{ p }}">{{ p }}</a>
+            </li>
+          {% else %}
+            <li class="page-item disabled"><span class="page-link">…</span></li>
+          {% endif %}
+        {% endfor %}
+        {% if posts.has_next %}
+          <li class="page-item"><a class="page-link" href="?page={{ posts.next_num }}">Next →</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+
+  {% else %}
+    {# ── Demonstrates: Jinja2 else block ── #}
+    <div class="text-center py-5 text-muted">
+      <h4>No posts yet.</h4>
+      {% if user %}
+        <a href="{{ url_for('blog_web.new_post') }}" class="btn btn-primary mt-2">Write the first post</a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

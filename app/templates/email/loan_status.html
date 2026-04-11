@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Loan Application Update</title>
+  <style>
+    body { margin:0;padding:0;background:#f4f6f8;font-family:'Segoe UI',Arial,sans-serif; }
+    .wrapper { max-width:600px;margin:40px auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08); }
+    .header { background:linear-gradient(135deg,#1a73e8,#0d47a1);padding:36px 32px;text-align:center; }
+    .header h1 { color:#fff;margin:0;font-size:24px; }
+    .body { padding:40px 32px; }
+    .body p { color:#555;line-height:1.7;margin:0 0 16px; }
+    .status-pill { display:inline-block;padding:6px 16px;border-radius:20px;font-weight:700;font-size:14px; }
+    .approved   { background:#d4edda;color:#155724; }
+    .rejected   { background:#f8d7da;color:#721c24; }
+    .disbursed  { background:#cce5ff;color:#004085; }
+    .row { display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f0; }
+    .label { color:#999;font-size:13px; }
+    .value { color:#1a1a2e;font-size:14px;font-weight:600; }
+    .footer { background:#f9fafb;padding:24px 32px;text-align:center; }
+    .footer p { color:#999;font-size:12px;margin:0; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="header"><h1>Loan Application Update</h1></div>
+    <div class="body">
+      <p>Hi {{ user.first_name }},</p>
+      <p>Your loan application status has been updated to:
+        <span class="status-pill {{ loan.status }}">{{ loan.status.title() }}</span>
+      </p>
+      <div class="row"><span class="label">Amount Requested</span><span class="value">NGN {{ "{:,.2f}".format(loan.amount_requested) }}</span></div>
+      {% if loan.amount_approved %}<div class="row"><span class="label">Amount Approved</span><span class="value">NGN {{ "{:,.2f}".format(loan.amount_approved) }}</span></div>{% endif %}
+      <div class="row"><span class="label">Interest Rate</span><span class="value">{{ loan.interest_rate }}% / month</span></div>
+      <div class="row"><span class="label">Tenure</span><span class="value">{{ loan.tenure_months }} months</span></div>
+      {% if loan.status == "rejected" %}<p style="color:#c53030;margin-top:16px;">If you have questions, contact support at support@payvance.com.</p>{% endif %}
+    </div>
+    <div class="footer"><p>&copy; 2024 Payvance. All rights reserved.</p></div>
+  </div>
+</body>
+</html>
